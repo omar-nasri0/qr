@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <div class="container">
+        <p>enter your text or url</p>
+        <input type="text" placeholder="text or url">
+        <div class="father">
+            <div id="qrcode"></div>
+        </div>
+        <button>Generate QR code</button>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs/qrcode.min.js"></script>
+    <script>
+        let input = document.querySelector('input');
+        let button =document.querySelector('button');
+        let qr =document.getElementById("qrcode");
+        button.addEventListener('click', ()=>{  
+            let inputValue = input.value
+            qr.innerHTML ="";
+            if (inputValue) {
+                new QRCode(qr, {
+    text: inputValue,
+    width: 150,
+    height: 150
+  })
+            }
+            else{
+                alert("please enter your text or url")
+            }
+    })
+    </script>
+</body>
+</html>
